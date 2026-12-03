@@ -1,4 +1,4 @@
-import type { Link, ScheduledChange, RotationSettings } from "@/types/linkType";
+import type { Link } from "@/types/linkType";
 import { httpClient } from "./httpClient";
 
 export const linkService = {
@@ -45,27 +45,4 @@ export const linkService = {
     }
     return url;
   },
-
-  getEfootballRedirectUrl(): string {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
-    return `${baseUrl}/links/redirect/kzngg/efootball`;
-  },
-
-  async getRotationSettings(): Promise<RotationSettings> {
-    return { isActive: false, intervalMinutes: 10 };
-  },
-
-  async updateRotationSettings(data: Partial<RotationSettings>): Promise<RotationSettings> {
-    return { isActive: false, intervalMinutes: 10, ...data };
-  },
-
-  async getScheduledChanges(): Promise<ScheduledChange[]> {
-    return [];
-  },
-
-  async createScheduledChange(linkId: string, scheduledAt: string): Promise<ScheduledChange> {
-    return { id: "mock", linkId, scheduledAt };
-  },
-
-  async deleteScheduledChange(_id: string): Promise<void> {}
 };
