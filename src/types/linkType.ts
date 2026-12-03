@@ -8,14 +8,3 @@ export interface Link {
   inRotationPool: boolean;
   categoryId?: string;
 }
-
-export interface ScheduledChange {
-  id: string;
-  linkId: string;
-  scheduledAt: string;
-}
-
-export interface RotationSettings {
-  isActive: boolean;
-  intervalMinutes: number;
-}
